@@ -60,9 +60,9 @@ it.each([
       screen.queryByText(/^(დამკვეთი|ფრილანსერი|Client|Freelancer)$/i),
     ).toBeNull();
     expect(screen.getByLabelText(email).getAttribute("type")).toBe("email");
-    expect(screen.getByLabelText(password).getAttribute("autocomplete")).toBe(
-      page === "login" ? "current-password" : "new-password",
-    );
+    expect(
+      screen.queryByLabelText(password)?.getAttribute("autocomplete"),
+    ).toBe(page === "login" ? "current-password" : undefined);
     expect(
       screen.getAllByRole("link").map((link) => link.getAttribute("href")),
     ).toContain(alternate);
@@ -128,12 +128,32 @@ it.each(["login", "signup"] as const)(
     const email = screen.getByLabelText<HTMLInputElement>("Email");
     await user.type(email, "example@example.com");
     expect(screen.queryByRole("status")).toBeNull();
-    await user.type(screen.getByLabelText("Password"), "sample-value{Enter}");
-    expect(screen.getByRole("status").textContent).toContain(
-      "No information was sent.",
-    );
     expect(email.form?.getAttribute("method")).toBe("dialog");
     expect([...new FormData(email.form!).keys()]).toEqual([]);
+    if (page === "login") {
+      await user.type(screen.getByLabelText("Password"), "sample-value{Enter}");
+      expect(screen.getByRole("status").textContent).toContain(
+        "No information was sent.",
+      );
+    } else {
+      await user.keyboard("{Enter}");
+      const code = screen.getByLabelText<HTMLInputElement>("Six-digit code");
+      expect(document.activeElement).toBe(code);
+      expect(code.autocomplete).toBe("one-time-code");
+      expect([...new FormData(code.form!).keys()]).toEqual([]);
+      await user.type(code, "123{Enter}");
+      expect(screen.getByRole("alert")).toBeDefined();
+      await user.clear(code);
+      await user.type(code, "654321{Enter}");
+      expect(code.getAttribute("aria-invalid")).toBe("true");
+      await user.clear(code);
+      await user.paste("123456");
+      expect(screen.queryByRole("alert")).toBeNull();
+      await user.keyboard("{Enter}");
+      expect(screen.getByRole("status").textContent).toContain(
+        "No account was created.",
+      );
+    }
     expect(fetch).not.toHaveBeenCalled();
   },
 );
@@ -214,4 +234,45 @@ it("clears credentials and feedback if Next hides a visited form for later reuse
   rerender(login("visible"));
   expect(password.type).toBe("password");
   expect(screen.queryByRole("status")).toBeNull();
+});
+
+it("validates signup email, supports corrections and forgets the pending code when hidden", async () => {
+  const user = userEvent.setup();
+  const signup = (mode: "visible" | "hidden") => (
+    <Activity mode={mode}>
+      <Account locale="ka" page="signup" mode="work" />
+    </Activity>
+  );
+  const { rerender } = render(signup("visible"));
+  await user.type(screen.getByLabelText("ელფოსტა"), "name{Enter}");
+  expect(screen.getByRole("alert")).toBeDefined();
+  await user.keyboard("@example.com");
+  await user.click(screen.getByRole("button", { name: "გაგრძელება" }));
+  expect(screen.getByText("name@example.com")).toBeDefined();
+  await user.click(screen.getByRole("button", { name: "ელფოსტის შეცვლა" }));
+  const email = screen.getByLabelText<HTMLInputElement>("ელფოსტა");
+  expect(email.value).toBe("name@example.com");
+  await user.clear(email);
+  await user.type(email, "new@example.com{Enter}");
+  expect(screen.getByText("new@example.com")).toBeDefined();
+  await user.type(screen.getByLabelText("ექვსნიშნა კოდი"), "123");
+  rerender(signup("hidden"));
+  rerender(signup("visible"));
+  expect(screen.getByLabelText<HTMLInputElement>("ელფოსტა").value).toBe("");
+});
+
+it("clears an edited address when leaving signup", async () => {
+  const user = userEvent.setup();
+  const signup = (mode: "visible" | "hidden") => (
+    <Activity mode={mode}>
+      <Account locale="en" page="signup" mode="hire" />
+    </Activity>
+  );
+  const { rerender } = render(signup("visible"));
+  await user.type(screen.getByLabelText("Email"), "name@example.com{Enter}");
+  await user.click(screen.getByRole("button", { name: "Change email" }));
+  await user.type(screen.getByLabelText("Email"), "x");
+  rerender(signup("hidden"));
+  rerender(signup("visible"));
+  expect(screen.getByLabelText<HTMLInputElement>("Email").value).toBe("");
 });

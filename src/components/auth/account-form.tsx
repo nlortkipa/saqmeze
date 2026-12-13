@@ -8,6 +8,7 @@ import {
   useRef,
   useState,
   type FormEvent,
+  type ReactNode,
 } from "react";
 import {
   pageUrl,
@@ -15,6 +16,8 @@ import {
   type Locale,
   type Mode,
 } from "@/lib/locale";
+
+import { SignupCode } from "./signup-code";
 
 const copy = {
   ka: {
@@ -26,7 +29,7 @@ const copy = {
     hide: "პაროლის დამალვა",
     forgot: "დაგავიწყდა პაროლი?",
     login: "შესვლა",
-    signup: "რეგისტრაცია",
+    signup: "გაგრძელება",
     "forgot-password": "ბმულის გამოგზავნა",
     invalidEmail: "მიუთითე სწორი ელფოსტის მისამართი.",
     missingPassword: "შეიყვანე პაროლი.",
@@ -41,7 +44,7 @@ const copy = {
     hide: "Hide password",
     forgot: "Forgot password?",
     login: "Log in",
-    signup: "Sign up",
+    signup: "Send code",
     "forgot-password": "Send reset link",
     invalidEmail: "Enter a valid email address.",
     missingPassword: "Enter your password.",
@@ -76,15 +79,19 @@ export function AccountForm({
   locale,
   page,
   mode,
+  children,
 }: {
   locale: Locale;
   page: AccountPage;
   mode: Mode;
+  children: ReactNode;
 }) {
   const t = copy[locale];
   const id = useId();
   const email = useRef<HTMLInputElement>(null);
   const password = useRef<HTMLInputElement>(null);
+  const [signupEmail, setSignupEmail] = useState("");
+  const [checkingCode, setCheckingCode] = useState(false);
   const [visible, setVisible] = useState(false);
   const [feedback, setFeedback] = useState<
     "email" | "password" | "preview" | null
@@ -95,6 +102,8 @@ export function AccountForm({
     const form = email.current?.form;
     return () => {
       form?.reset();
+      setSignupEmail("");
+      setCheckingCode(false);
       setVisible(false);
       setFeedback(null);
     };
@@ -108,111 +117,127 @@ export function AccountForm({
     } else if (password.current && !password.current.validity.valid) {
       setFeedback("password");
       password.current.focus();
+    } else if (page === "signup" && email.current) {
+      setSignupEmail(email.current.value);
+      setCheckingCode(true);
+      setFeedback(null);
     } else {
       setFeedback("preview");
     }
   }
 
+  if (checkingCode)
+    return (
+      <SignupCode
+        locale={locale}
+        mode={mode}
+        address={signupEmail}
+        onEdit={() => setCheckingCode(false)}
+      />
+    );
+
   // This is UI only. No named fields or network submission, even before hydration.
   return (
-    <form
-      noValidate
-      method="dialog"
-      onSubmit={handleSubmit}
-      onInput={() => setFeedback(null)}
-      className="mt-8"
-    >
-      {page !== "forgot-password" && (
-        <>
-          <button
-            className="google-button"
-            type="button"
-            onClick={() => setFeedback("preview")}
-          >
-            <GoogleMark />
-            {t.google}
-          </button>
-          <div className="my-6 flex items-center gap-4 text-sm text-muted">
-            <span className="h-px flex-1 bg-line" />
-            {t.divider}
-            <span className="h-px flex-1 bg-line" />
-          </div>
-        </>
-      )}
-      <label htmlFor={`${id}-email`}>{t.email}</label>
-      <input
-        id={`${id}-email`}
-        className="mt-2 block"
-        ref={email}
-        type="email"
-        autoComplete="email"
-        required
-        placeholder="name@example.com"
-        aria-invalid={feedback === "email"}
-        aria-describedby={
-          feedback === "email" ? `${id}-email-error` : undefined
-        }
-      />
-      {feedback === "email" && (
-        <p role="alert" id={`${id}-email-error`}>
-          {t.invalidEmail}
-        </p>
-      )}
-      {page !== "forgot-password" && (
-        <>
-          <div className="mt-5 flex flex-wrap items-center justify-between gap-2">
-            <label htmlFor={`${id}-password`}>{t.password}</label>
-            {page === "login" && (
+    <>
+      {children}
+      <form
+        noValidate
+        method="dialog"
+        onSubmit={handleSubmit}
+        onInput={() => setFeedback(null)}
+        className="mt-8"
+      >
+        {page !== "forgot-password" && (
+          <>
+            <button
+              className="google-button"
+              type="button"
+              onClick={() => setFeedback("preview")}
+            >
+              <GoogleMark />
+              {t.google}
+            </button>
+            <div className="my-6 flex items-center gap-4 text-sm text-muted">
+              <span className="h-px flex-1 bg-line" />
+              {t.divider}
+              <span className="h-px flex-1 bg-line" />
+            </div>
+          </>
+        )}
+        <label htmlFor={`${id}-email`}>{t.email}</label>
+        <input
+          id={`${id}-email`}
+          className="mt-2 block"
+          ref={email}
+          key={signupEmail}
+          defaultValue={signupEmail}
+          autoFocus={!!signupEmail}
+          type="email"
+          autoComplete="email"
+          required
+          placeholder="name@example.com"
+          aria-invalid={feedback === "email"}
+          aria-describedby={
+            feedback === "email" ? `${id}-email-error` : undefined
+          }
+        />
+        {feedback === "email" && (
+          <p role="alert" id={`${id}-email-error`}>
+            {t.invalidEmail}
+          </p>
+        )}
+        {page === "login" && (
+          <>
+            <div className="mt-5 flex flex-wrap items-center justify-between gap-2">
+              <label htmlFor={`${id}-password`}>{t.password}</label>
               <Link
                 className="text-link text-sm"
                 href={pageUrl(locale, "forgot-password", mode)}
               >
                 {t.forgot}
               </Link>
+            </div>
+            <div className="relative mt-2">
+              <input
+                id={`${id}-password`}
+                className="password-input"
+                ref={password}
+                type={visible ? "text" : "password"}
+                autoComplete="current-password"
+                required
+                aria-invalid={feedback === "password"}
+                aria-describedby={
+                  feedback === "password" ? `${id}-password-error` : undefined
+                }
+              />
+              <button
+                type="button"
+                className="absolute inset-y-0 right-1 flex w-11 items-center justify-center rounded-lg text-muted hover:text-ink"
+                aria-label={visible ? t.hide : t.show}
+                onClick={() => setVisible(!visible)}
+              >
+                {visible ? <EyeOff size={20} /> : <Eye size={20} />}
+              </button>
+            </div>
+            {feedback === "password" && (
+              <p role="alert" id={`${id}-password-error`}>
+                {t.missingPassword}
+              </p>
             )}
-          </div>
-          <div className="relative mt-2">
-            <input
-              id={`${id}-password`}
-              className="password-input"
-              ref={password}
-              type={visible ? "text" : "password"}
-              autoComplete={
-                page === "login" ? "current-password" : "new-password"
-              }
-              required
-              aria-invalid={feedback === "password"}
-              aria-describedby={
-                feedback === "password" ? `${id}-password-error` : undefined
-              }
-            />
-            <button
-              type="button"
-              className="absolute inset-y-0 right-1 flex w-11 items-center justify-center rounded-lg text-muted hover:text-ink"
-              aria-label={visible ? t.hide : t.show}
-              onClick={() => setVisible(!visible)}
-            >
-              {visible ? <EyeOff size={20} /> : <Eye size={20} />}
-            </button>
-          </div>
-          {feedback === "password" && (
-            <p role="alert" id={`${id}-password-error`}>
-              {t.missingPassword}
-            </p>
-          )}
-        </>
-      )}
-      <button className="primary-button mt-7 flex w-full" type="submit">
-        {t[page]}
-      </button>
-      {feedback === "preview" && (
-        <p
-          className="mt-4 rounded-xl bg-blue-50 p-4 text-sm leading-6 text-blue-950"
-          role="status"
-        >
-          {t.preview}
-        </p>
-      )}
-    </form>
+          </>
+        )}
+        <button className="primary-button mt-7 flex w-full" type="submit">
+          {t[page]}
+        </button>
+        {feedback === "preview" && (
+          <p
+            className="mt-4 rounded-xl bg-blue-50 p-4 text-sm leading-6 text-blue-950"
+            role="status"
+          >
+            {t.preview}
+          </p>
+        )}
+      </form>
+    </>
   );
 }

@@ -58,13 +58,14 @@ export function Account({
   return (
     <>
       <SiteHeader locale={locale} page={page} mode={mode} />
-      <main id={`${mode}-${page}`} className="site-width account-layout">
+      <main id={`${mode}-${page}`} className="account-layout">
         <div className="account-content">
-          <h1>{t[page]}</h1>
-          {page === "forgot-password" && (
-            <p className="mt-4 text-muted">{t.recovery}</p>
-          )}
-          <AccountForm locale={locale} page={page} mode={mode} />
+          <AccountForm locale={locale} page={page} mode={mode}>
+            <h1>{t[page]}</h1>
+            {page === "forgot-password" && (
+              <p className="mt-4 text-center text-muted">{t.recovery}</p>
+            )}
+          </AccountForm>
           <p className="mt-7 text-center text-[0.95rem] text-muted">
             {page === "forgot-password" ? (
               <Link
@@ -87,7 +88,6 @@ export function Account({
             )}
           </p>
         </div>
-        <div className="account-photo" aria-hidden="true" />
       </main>
     </>
   );
