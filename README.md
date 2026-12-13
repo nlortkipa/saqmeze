@@ -71,6 +71,8 @@ Production: **<https://saqmeze.vercel.app>**, from the `saqmeze` project in the 
 - Every push to `main` (including merged PRs) builds and deploys to production automatically.
 - Pull requests and other branches **never** deploy: [`vercel.json`](vercel.json) turns Git deployments off for every branch except `main`. Check PRs locally with `pnpm build && pnpm start`.
 
+Social preview images use absolute URLs built from `VERCEL_PROJECT_PRODUCTION_URL`, which Vercel sets on every deployment. Locally they fall back to `http://localhost:3000`; there's nothing to configure.
+
 Vercel project settings: framework preset Next.js, Node.js 24.x, production branch `main`, and PR and commit comments turned off.
 
 ## Contributing
