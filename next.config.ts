@@ -1,7 +1,8 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
+  // Use the same light 404 for unmatched URLs across both locale layouts.
+  experimental: { globalNotFound: true },
   cacheComponents: true,
   partialPrefetching: true,
   turbopack: {
