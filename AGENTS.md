@@ -42,6 +42,7 @@ src/
     api/<name>/route.ts   API endpoints (Route Handlers), one folder per endpoint
   components/             React components; add "use client" only when needed
   lib/                    Framework-free logic shared by routes and components
+brand/                    Logo files and usage rules (see brand/README.md)
 .github/
   workflows/              CI, PR checks, labeling, manual AI review
   scripts/                Node scripts the workflows run (no dependencies)
