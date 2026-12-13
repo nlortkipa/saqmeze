@@ -1,0 +1,123 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 400" fill="none" stroke-linejoin="round" stroke-linecap="round">
+  <defs>
+    <linearGradient id="hill" x2=".9" y2=".1">
+      <stop stop-color="#c4dbff"/><stop offset="1" stop-color="#e2edfe"/>
+    </linearGradient>
+    <linearGradient id="trees" x2="1" y2="0">
+      <stop stop-color="#89afea"/><stop offset="1" stop-color="#d4e5ff"/>
+    </linearGradient>
+    <g id="cypress">
+      <path d="M0 0C-15-2-5-47 0-61 3-54 16-2 0 0Z" fill="#74a0e6"/>
+      <path d="M0 7v-49m0 25 4-9m-4 15-4-8" stroke="#4478c8" stroke-width="1.5"/>
+    </g>
+    <g id="town">
+      <path d="M0 28V9h13V4h22v10h11V8h18v7h23v13" fill="#d0e2ff"/>
+      <path d="M-2 9 6 4h12l3 5zm13-5 4-4h17l5 4zm33 4 6-4h12l4 4zm16 7 5-5h18l6 5z" fill="#9dbff1"/>
+      <path d="M5 14h1m6 0h1m7-5h1m6 0h1m-8 7h1m6 0h1m24-3h1m5 0h1m7 6h1m6 0h1" stroke="#9dbff1" stroke-width="4" stroke-linecap="butt"/>
+    </g>
+    <g id="arch">
+      <path d="M0 39V10a8 8 0 0 1 16 0v29Z" fill="#5582cf" stroke="#4173c0" stroke-width="1.5"/>
+      <path d="M3 39V10a6 6 0 0 1 12-1v30" fill="#a2c3f7"/>
+      <path d="M8 3v36M1 12h15M0 26h16" stroke="#f5fbff" stroke-width="2"/>
+    </g>
+    <g id="balcony" stroke="#4276c9" stroke-width="1.3">
+      <path d="M0 0v46M24 0v46M0 12C0 3 10 8 12 1 14 8 24 3 24 12V0H0Z" fill="#5489e6"/>
+      <path d="M0 30h24v16H0z" fill="#cde0ff"/>
+      <path d="M0 30l12 8-12 8m24-16-12 8 12 8M0 38h24m-12-8v16"/>
+    </g>
+    <g id="gallery">
+      <use href="#balcony"/><use href="#balcony" x="24"/><use href="#balcony" x="48"/><use href="#balcony" x="72"/><use href="#balcony" x="96"/>
+      <path fill="#4981db" d="M-3 45h126v4H-3z"/>
+      <path stroke="#4680d9" stroke-width="2.2" d="M-1 29h122M-2 0h124"/>
+    </g>
+    <g id="roof">
+      <path fill="#6797e8" stroke="#5386da" stroke-width="1.2" d="M-2 0 20-19h58L99 0Z"/>
+      <path d="M11-3l12-13m2 13 8-13m6 13 4-13m8 13v-13m12 13-3-13M76-3l-7-13M88-3 77-16" stroke="#9ebff3" stroke-width="1.4"/>
+      <path stroke="#4578cb" stroke-width="3" d="M-2 1H99"/>
+    </g>
+  </defs>
+
+  <!-- Cloudbanks and swifts above Mtatsminda. -->
+  <path d="M0 124h90q-3-10-17-9c-7-17-18-23-32-17C35 81 14 75 0 84Z" fill="#e4eeff"/>
+  <path d="M149 145h136c-15 0-12-14-36-11-9-17-27-22-40-11-9-7-29-4-34 11-17-2-19 11-26 11Z" fill="#eaf2ff"/>
+  <path d="M230 145h57m-17 7h30M15 134h45m-27 6h8" stroke="#d9e8fc" stroke-width="2"/>
+  <g stroke="#729de1" stroke-width="2">
+    <path d="M208 75q9-4 16 5 2-10 13-13m-38 29q6-2 11 4 2-6 8-7m32-5q4-4 11 1 1-6 6-8"/>
+  </g>
+
+  <!-- The tower's tripod, antenna and observation decks. -->
+  <g stroke="#6391da" stroke-width="1.5">
+    <path d="M117 190V65h4v125z" fill="#aecdf8"/>
+    <path d="M119 19v47m0-31v15" stroke-width="2"/>
+    <path d="M116 93 118 44h2l3 49z" fill="#6596e7"/>
+    <path d="m91 194 23-88h10l23 88h-6l-22-66-22 66Z" fill="#e4f0ff" stroke-width="2"/>
+    <path d="m103 171 26-27m6 27-26-27m-11 44 37-22m5 22-37-22M112 131h14"/>
+    <path d="M111 90h16v5h-16zm-3 11h22v5h-22zm4 10h14v4h-14z" fill="#769fe0"/>
+    <path d="M110 97h18v4h-18z" fill="white"/>
+    <path d="M114 73h10M114 64h10m-9-9h8"/>
+  </g>
+  <g fill="#9ebff0">
+    <path d="M143 192v-7h9v-7h4v-3h32v3h5v13l-7 4z"/>
+    <path d="M159 180h27m-25 4h2m4 0h2m4 0h2m4 0h2" stroke="#eef6ff" stroke-width="2"/>
+  </g>
+  <path fill="url(#hill)" d="M0 159c33 2 46 21 71 24 19 3 30-1 55 2 55 6 45-3 82 11 45 16 73 75 148 98 35 11 65 21 82 38 29 29 57 35 102 68H0Z"/>
+  <path fill="#b5d1fb" d="M0 184c16 14 29 28 64 28 37 0 67-9 118 19 46 25 95 62 164 84 21 7 61 31 84 47L0 370Z"/>
+  <path d="M195 193c33 22 42 60 132 119m-140-120c36 27 51 68 127 118" stroke="#f6f9ff" stroke-width="3"/>
+  <path d="M193 193c34 26 50 68 133 121" stroke="#91b6ed" stroke-width="1.4"/>
+  <path d="m223 224 6-5 15 15-5 7z" fill="#6d9fe9"/>
+  <path d="m230 225 2 2m2 2 2 2m2 2 2 2" stroke="#fff" stroke-width="2"/>
+  <path d="M7 204c80 35 125 8 159 37m130 47 37 18m-8-12 18 8" stroke="#dfeeff" stroke-width="2"/>
+  <g opacity=".85">
+    <use href="#town" x="220" y="280"/><use href="#town" x="284" y="297"/>
+    <use href="#town" x="346" y="328"/><use href="#town" x="416" y="355"/>
+    <use href="#town" x="124" y="251"/>
+  </g>
+  <path fill="url(#trees)" d="M0 235q78-32 117 19 37-11 66 16c14 13 67 5 95 30q31-2 49 17 52-2 76 32c21 16 86 12 116 51H0Z"/>
+  <use href="#cypress" transform="translate(46 256) scale(1.03 1.4)"/>
+  <use href="#cypress" transform="translate(65 250) scale(.73 .98)"/>
+  <use href="#cypress" transform="translate(297 332) scale(.72 .87)"/>
+  <use href="#cypress" transform="translate(311 339) scale(.57 .68)"/>
+  <use href="#cypress" transform="translate(393 383) scale(.55 .73)"/>
+  <g transform="translate(318 357) scale(.7)">
+    <path d="M0 0h94v65H0z" fill="#e5efff"/>
+    <use href="#roof"/>
+    <use href="#arch" x="11" y="7"/><use href="#arch" x="39" y="7"/><use href="#arch" x="67" y="7"/>
+  </g>
+  <!-- The stepped roofs and timber galleries of Sololaki. -->
+  <path d="M219 329h119v71H219z" fill="#f9fcff"/>
+  <path d="m206 329 30-22h71l37 22z" fill="#99bbf4" stroke="#6b9ce9" stroke-width="2"/>
+  <path d="m286 328 20-21 38 22z" fill="#5888db"/>
+  <path d="M216 333h121" stroke="#73a2ed" stroke-width="3"/>
+  <use href="#arch" x="238" y="343"/><use href="#arch" x="262" y="343"/><use href="#arch" x="287" y="343"/><use href="#arch" x="311" y="343"/>
+  <path d="M219 375h119v25H219z" fill="#a7c7fa"/>
+  <path d="M219 375h119m-104 8h92m-92 7h92" stroke="#689ae4" stroke-width="2"/>
+  <use href="#cypress" transform="translate(228 357) scale(1.1 1.5)"/>
+  <use href="#cypress" transform="translate(251 342) scale(.7 1.05)"/>
+  <path fill="#f6faff" stroke="#719de6" stroke-width="1.5" d="M125 290h93v110h-93z"/>
+  <path d="M192 278v-17h11v18" fill="#a4c6fc" stroke="#5889d7" stroke-width="2"/>
+  <use href="#roof" x="121" y="293"/>
+  <use href="#arch" x="145" y="304"/><use href="#arch" x="172" y="304"/><use href="#arch" x="199" y="304"/>
+  <use href="#gallery" transform="translate(121 297) scale(.82 .95)"/>
+  <path fill="#cee2ff" d="M125 344h93v56h-93z"/>
+  <use href="#arch" x="145" y="359"/><use href="#arch" x="172" y="359"/><use href="#arch" x="199" y="359"/>
+  <path fill="#c2d9ff" stroke="#6491dc" stroke-width="1.7" d="M0 244h138v156H0z"/>
+  <path d="M100 246h38v154h-38z" fill="#99baf2"/>
+  <path d="M0 238h106v162H0z" fill="#f7fbff"/>
+  <path d="m-30 236 42-32h81l50 32Z" fill="#588ded"/>
+  <path d="m-10 236 20-32 64 32z" fill="#8db4f4"/>
+  <path d="M78 235l-20-30m39 30-24-30m44 30-30-30m-37 23-15-22" stroke="#9ec1fe" stroke-width="1.5"/>
+  <path d="M-15 237h158v5H-15z" fill="#4073ca"/>
+  <use href="#arch" x="2" y="250"/><use href="#arch" x="27" y="250"/><use href="#arch" x="52" y="250"/><use href="#arch" x="77" y="250"/>
+  <use href="#arch" x="2" y="305"/><use href="#arch" x="27" y="305"/><use href="#arch" x="52" y="305"/><use href="#arch" x="77" y="305"/>
+  <use href="#gallery" transform="translate(-12 244) scale(1 1.11)"/>
+  <use href="#gallery" transform="translate(-12 299) scale(1 1.11)"/>
+  <use href="#arch" x="114" y="249"/><use href="#arch" x="114" y="304"/>
+  <path d="M108 296h30m-30 55h30" stroke="#5f8fd7" stroke-width="4"/>
+  <g stroke="#5283d2" stroke-width="3">
+    <path d="M-2 400v-18a17 17 0 0 1 34 0v18m6 0v-18a17 17 0 0 1 34 0v18m6 0v-18a17 17 0 0 1 34 0v18" fill="#7ea7e9"/>
+  </g>
+  <use href="#cypress" transform="translate(151 404) scale(1.45 1.34)"/>
+  <path fill="#82aaf2" d="M179 400q2-19 17-17c2-23 25-26 38-14 6-5 22-3 24 10 16-4 19 7 21 21zm133 0c4-18 23-26 35-17 6-17 28-31 50-9q24-8 39 17c12-5 30-2 36 9Z"/>
+  <path d="m209 400 4-21m-3 15-7-9m8 5 8-7m145 17 7-21m-4 14-7-8m8 3 10-5" stroke="#5084d5" stroke-width="2"/>
+  <path d="M0 365c14-8 35-5 43 10 14-17 42-5 44 10 20-8 43 3 45 15H0z" fill="#4c81db"/>
+</svg>

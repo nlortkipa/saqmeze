@@ -1,0 +1,209 @@
+.market-section,
+.hero + .how-it-works {
+  margin-top: clamp(2.5rem, 3.3vw, 3.25rem);
+  outline: 0;
+}
+
+.section-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.875rem;
+  margin-bottom: clamp(1.15rem, 1.6vw, 1.5rem);
+}
+
+.section-heading h2,
+.how-it-works h2,
+.questions h2 {
+  font-size: clamp(1.65rem, 2.1vw, 2rem);
+  font-weight: 730;
+  letter-spacing: -0.035em;
+  line-height: 1.35;
+}
+
+.how-it-works,
+.questions {
+  margin-top: clamp(4rem, 6vw, 6rem);
+}
+
+.how-it-works {
+  background-color: #f1f6ff;
+  border-radius: 1.5rem;
+  padding: clamp(2rem, 3.8vw, 4rem);
+}
+
+.how-it-works ol {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6%;
+  margin-top: 2.25rem;
+}
+
+.how-it-works span {
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 50%;
+  background-color: #dce9ff;
+  color: #1446c6;
+  font-weight: 750;
+  font-size: 1.125rem;
+}
+
+.how-it-works h3 {
+  font-size: 1.2rem;
+  font-weight: 690;
+  margin-top: 1.25rem;
+  letter-spacing: -0.02em;
+}
+
+.how-it-works p,
+.questions p {
+  line-height: 1.75;
+  color: var(--color-muted);
+  margin-top: 0.625rem;
+}
+
+.questions {
+  display: grid;
+  grid-template-columns: 36% 1fr;
+  gap: 6%;
+  margin-bottom: clamp(4rem, 6vw, 6rem);
+}
+
+.questions details {
+  border-bottom: 1px solid var(--color-line);
+}
+
+.questions summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  font-size: 1.0625rem;
+  font-weight: 620;
+  list-style: none;
+  padding-block: 1.3rem;
+}
+
+.questions summary::-webkit-details-marker {
+  display: none;
+}
+
+.questions summary:hover,
+.questions details[open] summary {
+  color: var(--color-brand);
+}
+
+.questions details[open] svg {
+  transform: rotate(45deg);
+}
+
+.questions p {
+  margin: 0 1.75rem 1.4rem 0;
+}
+
+@media (width >= 64rem) and (height <= 53rem) {
+  .market-section,
+  .hero + .how-it-works {
+    margin-top: 2.125rem;
+  }
+
+  .section-heading {
+    margin-bottom: 1rem;
+  }
+}
+
+@media (width < 64rem) {
+  .how-it-works ol {
+    gap: 1.5rem;
+  }
+
+  .how-it-works h3 {
+    font-size: 1.05rem;
+  }
+
+  .how-it-works p {
+    font-size: 0.925rem;
+  }
+
+  .questions {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+}
+
+@media (width < 46rem) {
+  .market-section,
+  .hero + .how-it-works {
+    margin-top: 2.25rem;
+  }
+
+  .section-heading {
+    margin-bottom: 1rem;
+  }
+
+  .section-heading h2,
+  .how-it-works h2,
+  .questions h2 {
+    font-size: 1.375rem;
+  }
+
+  .how-it-works {
+    padding: 2rem 1.5rem;
+    border-radius: 1.25rem;
+  }
+
+  .how-it-works ol {
+    grid-template-columns: 1fr;
+    margin-top: 1.5rem;
+  }
+
+  .how-it-works li {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    column-gap: 1rem;
+  }
+
+  .how-it-works span {
+    grid-row: span 2;
+    width: 2rem;
+    height: 2rem;
+    font-size: 1rem;
+  }
+
+  .how-it-works h3 {
+    margin-top: 0.125rem;
+    text-wrap: wrap;
+  }
+
+  .how-it-works p {
+    margin-top: 0.375rem;
+  }
+
+  .questions,
+  .how-it-works {
+    margin-top: 3rem;
+  }
+
+  .questions {
+    margin-bottom: 3rem;
+  }
+
+  .questions summary {
+    font-size: 1rem;
+    padding-block: 1.125rem;
+  }
+}
+
+@media (width < 37.5rem) {
+  .section-heading {
+    gap: 0.5rem;
+    margin-bottom: 0.875rem;
+  }
+
+  .section-heading h2 {
+    font-size: clamp(1.1rem, 5.05vw, 1.375rem);
+  }
+}

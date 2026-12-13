@@ -14,3 +14,11 @@ it("names the app and points at icons that exist in public/", () => {
     expect(existsSync(join(process.cwd(), "public", icon.src))).toBe(true);
   }
 });
+
+it("starts in Georgian with a light browser theme", () => {
+  const result = manifest();
+  expect(result.start_url).toBe("/");
+  expect(result.lang).toBe("ka");
+  expect(result.background_color).toBe("#ffffff");
+  expect(result.theme_color).toBe("#ffffff");
+});

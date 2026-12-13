@@ -1,10 +1,12 @@
 # saqmeze
 
-saqmeze is a Fiverr-style freelance marketplace for Georgia. This is its web app: a [Next.js](https://nextjs.org) project with a front-end and a back-end (API routes) in one codebase, to be deployed on [Vercel](https://vercel.com).
+saqmeze is a freelance marketplace for Georgia. Freelancers list services with a price and delivery time. Clients browse those listings and choose a service to order.
 
-For now it is a small starter app: one page that calls two API routes. It is there so contributors can check that the toolchain, tests and CI work from end to end before real features land.
+The [Next.js](https://nextjs.org) app opens in Georgian and uses a light theme. Clients can browse `/categories`, open a category such as `/categories/design`, or explore all sample listings at `/services`. Searches open `/search?q=…`. Freelancers start at `/work` and go straight to sign-up to offer a service. Both modes share the same registration, login and password recovery forms. English routes use the `/en` prefix.
 
-![The starter home page: a greeting form that calls the API, and a list of endpoints](docs/images/home.png)
+Authentication, publishing and ordering are UI previews. The app does not send credentials, create accounts, publish listings or place orders.
+
+![The Georgian landing page with the two marketplace modes, service search and categories](docs/images/home.png)
 
 ## Stack
 
